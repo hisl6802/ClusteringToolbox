@@ -2,8 +2,6 @@ import inspect
 import os
 import GuiBackground as GB
 
-
-
 #default number of threads for 
 numThreads = 1
 curUser = "Someone"
