@@ -4,18 +4,19 @@ from clustering_toolbox import events
 from clustering_toolbox.events import EventBus
 from clustering_toolbox.controllers.main_controller import MainController
 from clustering_toolbox.views.button_panel import ButtonPanel
-
+from clustering_toolbox.views.header import HeaderFrame
 
 ### Creating the controller of the application
 class App(tk.Tk):
     def __init__(self, screenName = None, baseName = None, className = "Tk", useTk = True, sync = False, use = None):
         super().__init__(screenName, baseName, className, useTk, sync, use)
         self.title("BioClust")
-        self.geometry("500x400")
-        self.minsize(300,200)
 
         self.columnconfigure(0, weight=1)
-        self.rowconfigure(0, weight=1)
+        self.rowconfigure(1, weight=1)      # was 0: the stretchy row is now below the header
+
+        self.header = HeaderFrame(self, title="BioClust", subtitle="Clustering toolbox for biological data")
+        self.header.grid(row=0, column=0, sticky="n")
 
         ## This is the event handler that I will want to build out as I understand what is happenining more. 
         self.bus = EventBus()
@@ -25,9 +26,18 @@ class App(tk.Tk):
 
         ### call in the button panel
         self.buttons = ButtonPanel(self, rows=[
-            [("Remove Duplicates", self.controller.remove_duplicates), ("Data Integrity", self.controller.data_integrity)]
-            [("Clustering", self.controller.run_clustering)]])
+            [("Remove Duplicates", self.controller.remove_duplicates),          ("Data Integrity", self.controller.data_integrity),           ("Check Normality",self.controller.check_norm),              ("Compare Linkage Functions",self.controller.comp_link)],
+            [("Create Clustering", self.controller.run_clustering),             ("Validation Clusters", self.controller.validate_clusters),   ("Monoclustering val.",self.controller.monoclustering_val),  ("Group Medians",self.controller.group_medians)],
+            [("Ensemble Clustering", self.controller.selectedClustersFig),      ("Peaks to Pathways", self.controller.P2P),                   ("Compound ID",self.controller.compoundID),                  ("CoOcc Heatmap",self.controller.coOcc_hm)],
+            [("Selected Clusters Figure", self.controller.selectedClustersFig), ("Cluster Selection", self.controller.clustSelect),           ("Heatmap Analysis",self.controller.heatmapAnalysis),        ("Build ANOVA Heatmap",self.controller.buildANOVAheatmap)],
+            [("CIs for t-tests", self.controller.CIs_t_test),                   ("MST Optimization", self.controller.mst_opt),                ("Enzyme Look Up",self.controller.EnzymeLookUp),             ("Metaboanalyst File Gen.",self.controller.metaboFiles)],
+            [("RNA-seq Deglist", self.controller.rnaSeqDEGs),                   ("Gene->Pathways", self.controller.Gene_to_pw),               ("External Metrics",self.controller.externalMetrics),        ("VIP (MS/MS)",self.controller.VIP_msms)],
+            [("Help", self.controller.help)],
+            ])
 
+        self.buttons.grid(row=1, column=0, sticky="ew")
 
-
-        self.buttons.grid(row=0, column=0, sticky="ew")
+        ## Updating the app so that it can resize itself how it wishes to. 
+        self.update_idletasks()
+        self.minsize(self.winfo_reqwidth(), self.winfo_reqheight())
+        self.geometry(f"{self.winfo_reqwidth()}x{self.winfo_reqheight()}")

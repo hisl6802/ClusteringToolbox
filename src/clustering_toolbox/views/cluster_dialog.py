@@ -1,7 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
 
-
 class ClusterDialog(tk.Toplevel):
     def __init__(self, parent):
         super().__init__(parent)
@@ -22,7 +21,7 @@ class ClusterDialog(tk.Toplevel):
 
         ttk.Label(body, text="Method:").grid(row=1, column=0, sticky="w", pady=4)
         ttk.Combobox(body, textvariable=self.method, state="readonly",
-                     values=["kmeans", "hierarchical", "dbscan"], width=14).grid(
+                     values=["kmeans", "hierarchical", "dbscan", "Leiden Community Detection"], width=14).grid(
             row=1, column=1, padx=(10, 0))
 
         buttons = ttk.Frame(body)

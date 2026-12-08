@@ -17,8 +17,8 @@ class MainController:
     def check_norm(self):
         messagebox.showinfo("BioClust", "Check Normality")
 
-    def check_norm(self):
-        messagebox.showinfo("BioClust", "Check Normality")
+    def comp_link(self):
+        messagebox.showinfo("BioClust", "Comp. Linkage Functions")
 
     def run_clustering(self):
         dialog = ClusterDialog(self.parent)
@@ -34,7 +34,7 @@ class MainController:
         messagebox.showinfo("BioClust", "Validate Clusters")
 
     def monoclustering_val(self):
-        messagebox.showinfo("BioClust", "Validate Clusters")
+        messagebox.showinfo("BioClust", "Mono-Validate Clusters")
 
     def group_medians(self):
         messagebox.showinfo("BioClust","Group Medians")
@@ -50,4 +50,44 @@ class MainController:
 
     def coOcc_hm(self):
         messagebox.showinfo("BioClust", "Co-occurence heatmap")
+
+    def selectedClustersFig(self):
+        messagebox.showinfo("BioClust", "Clust Fig.")
+
+    def clustSelect(self):
+        messagebox.showinfo("BioClust", "clust selection")
+
+    def heatmapAnalysis(self):
+        messagebox.showinfo("BioClust", "heatmap analysis")
+
+    def buildANOVAheatmap(self):
+        messagebox.showinfo("BioClust", "ANOVA HM")
+
+    def CIs_t_test(self):
+        messagebox.showinfo("BioClust", "CIs")
+
+    def mst_opt(self):
+        messagebox.showinfo("BioClust", "MST")
+
+    def EnzymeLookUp(self):
+        messagebox.showinfo("BioClust", "Enzymes")
+
+    def metaboFiles(self):
+        messagebox.showinfo("BioClust", "MetaboFileGen")
+
+    def rnaSeqDEGs(self):
+        messagebox.showinfo("BioClust", "rnaSeq")
+
+    def Gene_to_pw(self):
+        messagebox.showinfo("BioClust", "gene-to-path")
+
+    def externalMetrics(self):
+        messagebox.showinfo("BioClust", "externalClustMets")
+
+    def VIP_msms(self):
+        messagebox.showinfo("BioClust", "VIP")
+
+    def help(self):
+        messagebox.showinfo("BioClust", "help")
+    
     
