@@ -1,0 +1,26 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+*.pem
+
+# Build output and logs
+build/
+dist/
+*.log
+
+# Data and results (too big or private for git)
+data/
+results/
+*.csv.gz

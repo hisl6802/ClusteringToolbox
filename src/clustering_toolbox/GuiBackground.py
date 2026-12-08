@@ -6,7 +6,9 @@ import matplotlib as mpl
 import pandas as pd
 import seaborn as sns
 import tkinter as tk
-import logging, time, glob, sys, os, math, config,warnings
+import logging, time, glob, sys, os, math, warnings
+import clustering_toolbox.config as config
+# import config
 
 from scipy.cluster.hierarchy import dendrogram, linkage, fcluster
 from scipy.spatial.distance import pdist, squareform

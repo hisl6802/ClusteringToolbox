@@ -1,11 +1,15 @@
 #Creating a class containing functions that will be used in GUI
-import time, glob, sys, logging, warnings, ClusteringToolbox.config as config, mplcursors, os
+import time, glob, sys, logging, warnings, mplcursors, os
+import clustering_toolbox.config as config
+# import config 
+
 import pandas as pd
 import numpy as np
 import statistics as stat
 from multiprocessing import Pool
 import seaborn as sns
-import ClusteringToolbox.GuiBackground as GB
+import clustering_toolbox.GuiBackground as GB
+# import GuiBackground as GB
 import seaborn as sns
 import matplotlib.pyplot as plt
 import networkx as nx

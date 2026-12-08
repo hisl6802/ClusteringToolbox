@@ -1,6 +1,7 @@
 import inspect
 import os
-import GuiBackground as GB
+import clustering_toolbox.GuiBackground as GB
+# import GuiBackground as GB
 
 #default number of threads for 
 numThreads = 1
