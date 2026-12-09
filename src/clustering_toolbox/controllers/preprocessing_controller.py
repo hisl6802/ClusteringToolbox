@@ -1,6 +1,6 @@
 from tkinter import messagebox
 
-from clustering_toolbox.GUIUtils import GUIUtils as GU
+from clustering_toolbox.models.preprocessing_tools import PreprocessingTools as PT
 from clustering_toolbox.views.preprocessing_dialog import PreProcessingDialog
 from clustering_toolbox.views.check_norm_tab import CheckNormTab
 
@@ -8,7 +8,7 @@ class PreProcessingController:
     def __init__(self, parent, bus):
         self.parent = parent
         self.bus = bus
-        self.engine = GU()
+        self.engine = PT()
         self.dialog =None
 
     def open_dialog(self):
@@ -26,7 +26,21 @@ class PreProcessingController:
         return self.dialog.add_tab(
             name,
             lambda nb: CheckNormTab(nb, title=name,
-                                   on_close=lambda: self.dialog.remove_tab(name)))
+                                   on_close=lambda: self.dialog.remove_tab(name),
+                                   on_run=self.run_norm))
+
+    def run_norm(self, values):
+        try:
+            print(values["transform"])
+            result = self.engine.normalityCheck(
+                transform=values["transform"],
+                scale=values["scaling"]
+            )
+
+        except Exception as e:
+            messagebox.showerror("Normality Check Function failed", str(e), parent=self.dialog)
+            return
+        
 
     def remove_duplicates(self):
         messagebox.showinfo("BioClust", "Coming Soon")

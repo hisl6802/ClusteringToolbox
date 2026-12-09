@@ -32,7 +32,6 @@ class MainController:
         dialog = ClusterDialog(self.parent)
         if dialog.result is None:
             return 
-        
         try:
             self.engine.run(**dialog.result)
         except Exception as e:
@@ -96,6 +95,4 @@ class MainController:
         messagebox.showinfo("BioClust", "VIP")
 
     def help(self):
-        messagebox.showinfo("BioClust", "help")
-    
-    
+        messagebox.showinfo("BioClust", "Help")
