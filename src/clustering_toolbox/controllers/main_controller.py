@@ -1,12 +1,20 @@
 from tkinter import messagebox
 from clustering_toolbox.GUIUtils import GUIUtils as GU
 from clustering_toolbox.views.cluster_dialog import ClusterDialog
+from clustering_toolbox.views.preprocessing_dialog import PreProcessingDialog
+
 
 class MainController:
     def __init__(self, parent, bus):
         self.parent = parent
         self.bus = bus
         self.engine = GU()
+
+    def preprocessing(self):
+        dialog = PreProcessingDialog(self.parent)
+
+        if dialog.result is None:
+            return 
 
     def remove_duplicates(self):
         messagebox.showinfo("BioClust", "Coming Soon")

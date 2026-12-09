@@ -3,6 +3,7 @@ from tkinter import ttk
 from clustering_toolbox import events
 from clustering_toolbox.events import EventBus
 from clustering_toolbox.controllers.main_controller import MainController
+from clustering_toolbox.controllers.preprocessing_controller import PreProcessingController
 from clustering_toolbox.views.button_panel import ButtonPanel
 from clustering_toolbox.views.header import HeaderFrame
 
@@ -21,12 +22,13 @@ class App(tk.Tk):
         ## This is the event handler that I will want to build out as I understand what is happenining more. 
         self.bus = EventBus()
 
-        ### This will call in the main add controller
+        ### creating the controllers for each part. 
         self.controller = MainController(self, self.bus)
+        self.pre_controller = PreProcessingController(self, self.bus)
 
         ### call in the button panel
         self.buttons = ButtonPanel(self, rows=[
-            [("Remove Duplicates", self.controller.remove_duplicates),          ("Data Integrity", self.controller.data_integrity),           ("Check Normality",self.controller.check_norm),              ("Compare Linkage Functions",self.controller.comp_link)],
+            [("Preprocessing", self.pre_controller.open_dialog),          ("Data Integrity", self.controller.data_integrity),           ("Check Normality",self.controller.check_norm),              ("Compare Linkage Functions",self.controller.comp_link)],
             [("Create Clustering", self.controller.run_clustering),             ("Validation Clusters", self.controller.validate_clusters),   ("Monoclustering val.",self.controller.monoclustering_val),  ("Group Medians",self.controller.group_medians)],
             [("Ensemble Clustering", self.controller.selectedClustersFig),      ("Peaks to Pathways", self.controller.P2P),                   ("Compound ID",self.controller.compoundID),                  ("CoOcc Heatmap",self.controller.coOcc_hm)],
             [("Selected Clusters Figure", self.controller.selectedClustersFig), ("Cluster Selection", self.controller.clustSelect),           ("Heatmap Analysis",self.controller.heatmapAnalysis),        ("Build ANOVA Heatmap",self.controller.buildANOVAheatmap)],
