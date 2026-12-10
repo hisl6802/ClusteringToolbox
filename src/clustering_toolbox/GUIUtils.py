@@ -43,112 +43,7 @@ warnings.filterwarnings(
 )
 
 class GUIUtils:
-    def dataIntegrity(file):
-        '''
-        The data integrity allows users to determine whether the first column 
-        of data in a dataframe contains double decimals. This error mostly 
-        arises when working with MetaboAnalyst results. 
-
-        Input:
-
-        file - input full path to the file, use tkinter's filedialog for 
-        ease of getting file path. 
-
-        Output: 
-        
-        This function outputs an excel file with corrected values, the original
-        file name has  _corrected appended to the end. 
-
-        '''
-        #log that the user called the data integrity function
-        logging.info(': User called the Data Integrity function.')
-
-        try:
-            #Read in Volcano Plot data
-            if file[len(file)-1] == 'x':
-                volcano = pd.read_excel(file)
-                
-            elif file[len(file)-1] == 'v':
-                volcano = pd.read_csv(file)
-        except:
-            logging.error(': Failed to read in the excel file. Please put error in the Github issues tab.')
-            messagebox.showerror(title='Error',message='Failed to read in the excel file. Please let Brady know!!')
-            return
-            
-        # grab the first row of the volcano data (treat as a plain sequence,
-        # ignoring the index labels to avoid KeyError on non-0-based indices)
-        check = volcano.iloc[0]
-
-        #create array that can save the fixed data and the data that did not need to be fixed
-        correctedArray = np.zeros(check.shape[0])
-
-        #search each of the volcano data rows to determine if they have double decimals.
-        for i in range(check.shape[0]):
-            # grab the value by position, not by label
-            curVal = check.iloc[i]
-
-            #reset the number of decimals to 0 before checking the string for decimal points
-            decimal = 0
-
-            #creating a string that will contain the corrected string
-            corrected = ''
-
-            #Determine if the value is a float to allow for determination of whether or not we need to check it for the appropriate value
-            if isinstance(curVal,float) != True:
-                #Look through the strings to find data integrity issues. 
-                for j in range(len(curVal)):
-                    #Check for decimals otherwise add the value to a string
-                    value = curVal[j]
-                    if value == '.':
-                        decimal += 1
-                        if decimal == 1:
-                            corrected += value
-                    else:
-                        corrected += value
-                        if j == len(curVal)-1:
-                            try:
-                                correctedArray[i] = float(corrected)
-                            except:
-                                logging.error(': Unable to convert values to floats. Make sure all data values are only contain decimals or numberic values')
-                                return
-                    if decimal == 2:
-                        correctedArray[i] = corrected
-                        continue
-            else:
-                #save the data that did not need to be corrected to the correctedArray
-                correctedArray[i] = curVal
-
-        #Replace the values in the dataframe with the appropriate values
-        volcano.iloc[0] = correctedArray
-        del(correctedArray,i,curVal,decimal,corrected)
-
-        finalSlash = 0
-        for i in range(len(file)):
-            #determine the location of the final / in the name
-            if file[i] == '/':
-                finalSlash = i
-        file = file[finalSlash+1:len(file)-5]
-       
-        #Replace the file name with the appropriate rename
-        file += '_corrected.xlsx'
-       
-        #specify the file to write to
-        output = pd.ExcelWriter(file)
-
-        #write to excel file
-        volcano.to_excel(output,index=False)
-        del(volcano)
-       
-        #save the excel sheet
-        output.close()
-        logOut = 'Updated file saved as: ' + file
-        logging.info(logOut)
-       
-        #log that the data integrity function has been sucessfully completed. 
-        logging.info(': Data Integrity check sucessfully completed.')
-        messagebox.showinfo(title="Success",message="Removed data integrity issues!!")
-        return
-
+    
     def createClustergram(norm, linkFunc, distMet, cmap, colOrder=[], transform='None', scale='None', file=None):
         '''
         The function is responsible for generating the clustergrams for multivariate data. This function is capable of
@@ -2202,34 +2097,6 @@ class GUIUtils:
         tTests.to_excel('t_testWCIs.xlsx',index=False)
         messagebox.showinfo(title="Success",message="A t_testWCIs.xlsx file has successfully been created!")
         return
-
-    def normalityCheck(transform='None', scale='None', file=None):
-        '''
-        Input:
-        A file in which you would like to check the normality of before performing any downstream analyses. 
-
-        Output:
-        A plot showing the comparison of pre and post normalization results. 
-        '''
-
-        #have user input the wanted file
-        file = file or filedialog.askopenfilename()
-
-        #read in the metabolites file, and reshape for the analysis
-        data, col_groups = GB.readAndPreProcess(file=file,transform=transform,scale=scale,func='CC')
-        dataOrig,cols =  GB.readAndPreProcess(file=file,transform='None',scale='None',func='CC')
-        data = np.reshape(data,(data.size,1))
-        dataOrig = np.reshape(dataOrig,(dataOrig.size,1))
-
-        fig, axes = plt.subplots(1, 2, figsize=(10,5))
-        go = sns.kdeplot(data=dataOrig,ax=axes[0])
-        axes[0].set_title("Raw Data")
-        axes[0].set_xlabel('Intensities')
-        g = sns.kdeplot(data=data,ax=axes[1])
-        axes[1].set_title("Transform and/or Scaled")
-        axes[1].set_xlabel('Intensities')
-        plt.savefig("Normalized.png",dpi=600,transparent=True)
-        plt.show()
 
     def progenesis():
         '''

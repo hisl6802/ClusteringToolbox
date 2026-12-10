@@ -21,7 +21,9 @@ class PreProcessingController:
              ("Data Integrity", self.data_integrity),
              ("Check Normality", self.check_norm)],
         ])
-    def _open_tab(self, name):
+
+
+    def _open_norm_tab(self, name):
         """Add (or select) a tab called `name` and return its frame."""
         return self.dialog.add_tab(
             name,
@@ -30,8 +32,7 @@ class PreProcessingController:
                                    on_run=self.run_norm))
 
     def run_norm(self, values):
-        try:
-            print(values["transform"])
+        try: ## Running the normality check on the data. 
             result = self.engine.normalityCheck(
                 transform=values["transform"],
                 scale=values["scaling"]
@@ -47,7 +48,16 @@ class PreProcessingController:
 
     def data_integrity(self):
         messagebox.showinfo("BioClust", "Data Integrity")
+        try: ## try running the file for data integrity
+            result = self.engine.dataIntegrity()
+
+        except Exception as e:
+            messagebox.showerror("Data Integrity Check Function failed", str(e), parent=self.dialog)
+            return
+
 
     def check_norm(self):
-        # messagebox.showinfo("BioClust", "Check Normality")
-        tab = self._open_tab("Normality")
+        '''
+        This function creates a tab that allows users to visualize their normalization results. 
+        '''
+        tab = self._open_norm_tab("Normality")
